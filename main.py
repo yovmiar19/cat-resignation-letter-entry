@@ -19,6 +19,9 @@ def main() -> None:
     words = TEXT.split()
     assert 1 <= len(words) <= 25, f"entry has {len(words)} words, max 25"
     assert TEXT.strip(), "entry must not be only white space"
+    assert TEXT == TEXT.strip(), "entry must not have edge whitespace"
+    assert "  " not in TEXT, "entry must not contain double spaces"
+    assert "\t" not in TEXT, "entry must not contain tab characters"
 
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
